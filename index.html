@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>美国热门电影观察 | 2026</title>
+  <style>
+    :root {
+      --ink: #161719;
+      --paper: #f5efe6;
+      --cream: #fffaf1;
+      --red: #b3262d;
+      --gold: #d49a2a;
+      --teal: #0d6f73;
+      --green: #47704a;
+      --blue: #274c77;
+      --line: rgba(22, 23, 25, .16);
+      --shadow: 0 22px 70px rgba(20, 16, 12, .18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      letter-spacing: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      align-items: end;
+      position: relative;
+      overflow: hidden;
+      color: white;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.28), rgba(0,0,0,.64)),
+        url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=2200&q=80") center / cover;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 18vh;
+      background: linear-gradient(180deg, transparent, var(--paper));
+    }
+
+    .topbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 24px clamp(18px, 4vw, 58px);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .brand {
+      font-weight: 800;
+    }
+
+    .nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 120px 0 14vh;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      margin: 0 0 18px;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--gold);
+      box-shadow: 0 0 0 8px rgba(212, 154, 42, .22);
+    }
+
+    h1 {
+      max-width: 980px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(46px, 7vw, 98px);
+      line-height: .96;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 720px;
+      margin: 26px 0 0;
+      font-size: clamp(17px, 2vw, 22px);
+      line-height: 1.58;
+      color: rgba(255,255,255,.86);
+    }
+
+    .ticker {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 36px;
+    }
+
+    .pill {
+      border: 1px solid rgba(255,255,255,.28);
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(14px);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    main {
+      position: relative;
+      z-index: 4;
+    }
+
+    .section {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 70px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 4vw, 58px);
+      line-height: 1;
+    }
+
+    .note {
+      max-width: 470px;
+      margin: 0;
+      color: rgba(22, 23, 25, .68);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    .spotlight {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+      min-height: 520px;
+      background: var(--cream);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(22, 23, 25, .1);
+    }
+
+    .spotlight-photo {
+      min-height: 420px;
+      background:
+        linear-gradient(180deg, rgba(179,38,45,.05), rgba(13,111,115,.12)),
+        url("https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=1600&q=80") center / cover;
+    }
+
+    .spotlight-copy {
+      padding: clamp(28px, 5vw, 56px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .rank {
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .spotlight h3 {
+      margin: 10px 0 18px;
+      font-size: clamp(34px, 5vw, 64px);
+      line-height: .95;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .copy {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.72;
+      color: rgba(22, 23, 25, .72);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .stat {
+      border-top: 4px solid var(--ink);
+      padding-top: 12px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 23px;
+      line-height: 1.1;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: rgba(22, 23, 25, .62);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 0 0 24px;
+    }
+
+    .filter {
+      appearance: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      padding: 10px 15px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .filter.active {
+      background: var(--ink);
+      color: var(--cream);
+      border-color: var(--ink);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .movie-card {
+      min-height: 430px;
+      display: flex;
+      flex-direction: column;
+      background: var(--cream);
+      border: 1px solid rgba(22, 23, 25, .12);
+      box-shadow: 0 16px 38px rgba(20, 16, 12, .09);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .movie-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 52px rgba(20, 16, 12, .16);
+    }
+
+    .poster {
+      aspect-ratio: 4 / 5;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: end;
+      padding: 18px;
+      color: white;
+      background: var(--blue);
+    }
+
+    .poster::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--image) center / cover;
+      filter: saturate(.9) contrast(1.05);
+      transform: scale(1.02);
+    }
+
+    .poster::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 35%, rgba(0,0,0,.78));
+    }
+
+    .badge {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      padding: 8px 10px;
+      background: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.24);
+      backdrop-filter: blur(10px);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .movie-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .movie-body h3 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.05;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      color: rgba(22, 23, 25, .63);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .movie-body p {
+      margin: 0;
+      color: rgba(22, 23, 25, .72);
+      font-size: 14px;
+      line-height: 1.62;
+    }
+
+    .why {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--red);
+    }
+
+    .bands {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .band {
+      min-height: 270px;
+      padding: 26px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--band);
+    }
+
+    .band h3 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 33px;
+      line-height: 1;
+    }
+
+    .band p {
+      margin: 18px 0 0;
+      color: rgba(255,255,255,.82);
+      line-height: 1.6;
+    }
+
+    .band small {
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: rgba(255,255,255,.74);
+    }
+
+    .source-strip {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 38px clamp(18px, 4vw, 58px);
+    }
+
+    .source-inner {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+      line-height: 1.7;
+      color: rgba(255,255,255,.72);
+      font-size: 14px;
+    }
+
+    .source-inner strong {
+      color: white;
+    }
+
+    .source-inner a {
+      color: #ffd27a;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,210,122,.45);
+    }
+
+    @media (max-width: 980px) {
+      .spotlight,
+      .grid,
+      .bands {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .spotlight {
+        display: block;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar,
+      .section-head,
+      .source-inner {
+        display: block;
+      }
+
+      .nav {
+        margin-top: 12px;
+        justify-content: flex-start;
+      }
+
+      .hero {
+        min-height: 88vh;
+      }
+
+      .hero-inner {
+        padding-bottom: 11vh;
+      }
+
+      .grid,
+      .bands,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+
+      .movie-card {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="topbar">
+      <div class="brand">US Movie Pulse</div>
+      <nav class="nav" aria-label="页面导航">
+        <a href="#now">热门</a>
+        <a href="#cards">片单</a>
+        <a href="#trends">趋势</a>
+      </nav>
+    </div>
+    <div class="hero-inner">
+      <p class="eyebrow"><span class="dot"></span> 更新至 2026 年 5 月 19 日</p>
+      <h1>现在美国观众在看什么电影</h1>
+      <p class="hero-copy">从北美票房榜到流媒体话题，这份网页把当下美国电影市场拆成几条线索：巨星传记、怀旧续集、游戏改编、科幻冒险和恐怖片回潮。</p>
+      <div class="ticker" aria-label="重点影片">
+        <span class="pill">Michael</span>
+        <span class="pill">The Devil Wears Prada 2</span>
+        <span class="pill">The Super Mario Galaxy Movie</span>
+        <span class="pill">Mortal Kombat II</span>
+        <span class="pill">Project Hail Mary</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="now">
+      <div class="section-head">
+        <h2>本周焦点</h2>
+        <p class="note">Box Office Mojo 在 2026 年 5 月 15-17 日周末记录到《Michael》领跑北美周末票房；这也让音乐传记片成为五月下旬最醒目的院线话题。</p>
+      </div>
+      <article class="spotlight">
+        <div class="spotlight-photo" role="img" aria-label="电影院放映机和银幕"></div>
+        <div class="spotlight-copy">
+          <div>
+            <span class="rank">Current No. 1 release</span>
+            <h3>Michael</h3>
+            <p class="copy">一部巨星传记片能在美国市场跑出来，靠的不只是粉丝基本盘，也靠“事件电影”的社交传播：熟悉的音乐、争议人物、家庭观影和好奇心一起把它推上榜首。</p>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>5/15-17</strong><span>榜首周末</span></div>
+            <div class="stat"><strong>$101M+</strong><span>Top 10 gross</span></div>
+            <div class="stat"><strong>传记</strong><span>热门类型</span></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="cards">
+      <div class="section-head">
+        <h2>热门片单</h2>
+        <p class="note">点击筛选可以按“院线热度”“系列 IP”“类型片”快速浏览。每张卡片写的是它为什么在美国当下有讨论度。</p>
+      </div>
+      <div class="filters" aria-label="影片筛选">
+        <button class="filter active" data-filter="all">全部</button>
+        <button class="filter" data-filter="boxoffice">院线热度</button>
+        <button class="filter" data-filter="franchise">系列 IP</button>
+        <button class="filter" data-filter="genre">类型片</button>
+      </div>
+      <div class="grid">
+        <article class="movie-card" data-category="boxoffice">
+          <div class="poster" style="--image: url('https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80')"><span class="badge">Box office</span></div>
+          <div class="movie-body">
+            <h3>Michael</h3>
+            <div class="meta"><span>音乐传记</span><span>五月冠军</span></div>
+            <p>以流行文化记忆为引擎，吸引跨年龄层观众，适合放在页面主视觉和“本周必看”位置。</p>
+            <div class="why">热度理由：北美周末票房榜首</div>
+          </div>
+        </article>
+        <article class="movie-card" data-category="boxoffice franchise">
+          <div class="poster" style="--image: url('https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=80')"><span class="badge">Fashion sequel</span></div>
+          <div class="movie-body">
+            <h3>The Devil Wears Prada 2</h3>
+            <div class="meta"><span>喜剧剧情</span><span>怀旧续集</span></div>
+            <p>老 IP 的时尚感和社媒传播天然契合，适合做“成人观众回归影院”的代表。</p>
+            <div class="why">热度理由：五月初连续领跑</div>
+          </div>
+        </article>
+        <article class="movie-card" data-category="franchise boxoffice">
+          <div class="poster" style="--image: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80')"><span class="badge">Game IP</span></div>
+          <div class="movie-body">
+            <h3>The Super Mario Galaxy Movie</h3>
+            <div class="meta"><span>动画冒险</span><span>家庭观影</span></div>
+            <p>游戏改编的家庭娱乐继续强势，复活节档期表现尤其突出，说明美国市场仍吃“全民识别度”。</p>
+            <div class="why">热度理由：四月强势档期冠军</div>
+          </div>
+        </article>
+        <article class="movie-card" data-category="franchise genre">
+          <div class="poster" style="--image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80')"><span class="badge">Action</span></div>
+          <div class="movie-body">
+            <h3>Mortal Kombat II</h3>
+            <div class="meta"><span>动作奇幻</span><span>游戏改编</span></div>
+            <p>硬核粉丝、格斗视觉和 R 级边缘感让它在年轻观众里有稳定讨论度。</p>
+            <div class="why">热度理由：IP 粉丝期待值高</div>
+          </div>
+        </article>
+        <article class="movie-card" data-category="genre boxoffice">
+          <div class="poster" style="--image: url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=900&q=80')"><span class="badge">Sci-fi</span></div>
+          <div class="movie-body">
+            <h3>Project Hail Mary</h3>
+            <div class="meta"><span>科幻冒险</span><span>口碑向</span></div>
+            <p>太空题材和“硬科幻求生”在美国观众里有稳定基本盘，是三月院线的重要热片。</p>
+            <div class="why">热度理由：三月周末榜首</div>
+          </div>
+        </article>
+        <article class="movie-card" data-category="genre">
+          <div class="poster" style="--image: url('https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=900&q=80')"><span class="badge">Horror</span></div>
+          <div class="movie-body">
+            <h3>Scream 7</h3>
+            <div class="meta"><span>恐怖</span><span>长青系列</span></div>
+            <p>恐怖片是美国影院的低成本高话题品类，系列熟人感和社媒讨论能持续拉动关注。</p>
+            <div class="why">热度理由：类型片受众稳定</div>
+          </div>
+        </article>
+        <article class="movie-card" data-category="franchise">
+          <div class="poster" style="--image: url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=80')"><span class="badge">Space saga</span></div>
+          <div class="movie-body">
+            <h3>The Mandalorian &amp; Grogu</h3>
+            <div class="meta"><span>星战宇宙</span><span>档期接棒</span></div>
+            <p>角色辨识度和粉丝文化足够强，适合看作暑期前后美国大片市场的下一个热点。</p>
+            <div class="why">热度理由：超级 IP 新片关注</div>
+          </div>
+        </article>
+        <article class="movie-card" data-category="genre">
+          <div class="poster" style="--image: url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80')"><span class="badge">Thriller</span></div>
+          <div class="movie-body">
+            <h3>Obsession</h3>
+            <div class="meta"><span>惊悚</span><span>新片</span></div>
+            <p>五月档里，惊悚片提供了和家庭片、IP 片不同的成人向选择，适合作为榜单里的“暗色调”补充。</p>
+            <div class="why">热度理由：新上映类型片</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="trends">
+      <div class="section-head">
+        <h2>三条趋势</h2>
+        <p class="note">美国热门电影并不只看票房数字，也看社交传播、IP 认知和家庭/年轻观众的出门意愿。</p>
+      </div>
+      <div class="bands">
+        <article class="band" style="--band: #b3262d">
+          <small>Trend 01</small>
+          <div>
+            <h3>怀旧正在卖票</h3>
+            <p>传记片、续集和老牌 IP 让观众不用从零理解世界观，营销也更容易形成共鸣。</p>
+          </div>
+        </article>
+        <article class="band" style="--band: #0d6f73">
+          <small>Trend 02</small>
+          <div>
+            <h3>游戏改编继续扩张</h3>
+            <p>从 Mario 到 Mortal Kombat，游戏电影已经从粉丝向内容变成大众娱乐的一部分。</p>
+          </div>
+        </article>
+        <article class="band" style="--band: #274c77">
+          <small>Trend 03</small>
+          <div>
+            <h3>类型片负责续航</h3>
+            <p>恐怖、惊悚和科幻片补足超级大片之外的选择，也让每周榜单更有层次。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="source-strip">
+    <div class="source-inner">
+      <div><strong>数据口径：</strong>以美国/北美院线热度为主，参考 2026 年 5 月 18 日前后的公开榜单。</div>
+      <div>
+        <a href="https://www.boxofficemojo.com/weekend/by-year/2026/">Box Office Mojo</a>
+        &nbsp;·&nbsp;
+        <a href="https://www.netflix.com/tudum/top10/united-states/films">Netflix Top 10 US Films</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll(".filter");
+    const cards = document.querySelectorAll(".movie-card");
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+        buttons.forEach((item) => item.classList.toggle("active", item === button));
+        cards.forEach((card) => {
+          const categories = card.dataset.category.split(" ");
+          card.style.display = filter === "all" || categories.includes(filter) ? "flex" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>
